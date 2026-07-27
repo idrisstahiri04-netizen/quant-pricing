@@ -160,6 +160,12 @@ lattice.price(american, 2000)                          # 6.089990
 Stated plainly, because a repository that claims no limitations is not being
 honest about its scope:
 
+- **Crank–Nicolson's second-order accuracy depends on grid alignment.** The
+  measured 2.004 is obtained with the payoff kink sitting exactly on a grid
+  node (`S₀ = K = 100`). With an off-node strike (`K = 103.7`) the fitted order
+  drops to **1.387** — the classic interaction between Crank–Nicolson and
+  non-smooth initial data. The standard remedy, Rannacher startup, is not
+  implemented here.
 - **Black–Scholes dynamics only.** Constant volatility and rates. There is no
   local or stochastic volatility, no term structure, no jumps. Real vol
   surfaces are not flat, so these prices are not market prices.
